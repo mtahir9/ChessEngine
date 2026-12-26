@@ -40,7 +40,7 @@ target_include_directories(chess_core PUBLIC
 # Chess application
 add_executable(chess
     src/main.cpp
-    #src/gui/Game.cpp
+    src/gui/Game.cpp
     #src/gui/Renderer.cpp
 )
 
