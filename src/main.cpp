@@ -1,21 +1,13 @@
+#include "gui/Game.hpp"
+#include "utils/Constants.hpp"
 #include <raylib.h>
+
+using namespace Utils;
 
 int main()
 {
-    InitWindow(800, 800, "Chess Engine");
-    SetTargetFPS(60);
-
-    while (!WindowShouldClose())
-    {
-        BeginDrawing();
-
-        ClearBackground(RAYWHITE);
-        //DrawText("Chess Engine", 20, 20, 30, BLACK);
-
-        EndDrawing();
-    }
-
-    CloseWindow();
+    Game game{ Game(SCREEN_WIDTH, SCREEN_HEIGHT, FPS, WINDOW_TITLE) };
+    game.run();
 
     return 0;
 }
