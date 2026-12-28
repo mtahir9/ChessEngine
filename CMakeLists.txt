@@ -42,6 +42,7 @@ add_executable(chess
     src/main.cpp
     src/gui/Game.cpp
     src/gui/Renderer.cpp
+    src/core/Board.cpp
 )
 
 target_link_libraries(chess PRIVATE

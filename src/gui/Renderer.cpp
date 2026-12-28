@@ -1,5 +1,6 @@
 #include "gui/Renderer.hpp"
-#include "utils/Constants.hpp"
+#include "utils/GUIConstants.hpp"
+#include "utils/ChessConstants.hpp"
 
 using namespace Utils;
 
@@ -13,12 +14,9 @@ void Renderer::drawBoard() const{
 		for (int col = 0; col < COLS; col++) {
 			int xPos = static_cast<int>(m_boardPosition.x + col * m_squareSize);
 			int yPos = static_cast<int>(m_boardPosition.y + row * m_squareSize);
-			if ((row + col) % 2 == 0) {
-				DrawRectangle(xPos, yPos, m_squareSize, m_squareSize, m_lightSquareColor);
-			}
-			else{
-				DrawRectangle(xPos, yPos, m_squareSize, m_squareSize, m_darkSquareColor);
-			}
+			Color color = (row + col) % 2 == 0 ? m_lightSquareColor : m_darkSquareColor;
+
+			DrawRectangle(xPos, yPos, m_squareSize, m_squareSize, color);
 		}
 	}
 }

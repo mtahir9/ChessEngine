@@ -1,10 +1,12 @@
 #include "gui/Game.hpp"
-#include "utils/Constants.hpp"
+#include "utils/GUIConstants.hpp"
 #include <raylib.h>
+
+using namespace Utils;
 
 int main()
 {
-    Game game =  Game(Utils::SCREEN_WIDTH, Utils::SCREEN_HEIGHT, Utils::FPS, Utils::WINDOW_TITLE);
+    Game game =  Game(SCREEN_WIDTH, SCREEN_HEIGHT, FPS, WINDOW_TITLE);
     game.run();
 
     return 0;
