@@ -19,4 +19,4 @@ feature/renderer	Graphical rendering of the board and pieces
 feature/move-generation	Chess piece movement and legal move generation	
 feature/input	Player interaction and piece selection	
 feature/game-rules	Special moves and game-ending conditions	
-feature/engine	Chess AI and position evaluation	
+feature/engine	Chess AI and position evaluation

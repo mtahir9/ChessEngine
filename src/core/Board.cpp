@@ -10,14 +10,6 @@ m_enPassantSquare{ std::nullopt }, m_halfMoveClock{ 0 }, m_fullMoveClock{ 1 }, m
 	reset();
 }
 
-Piece Board::getPiece(std::string_view square){
-	return m_squares.at(squareFromAlgebraic(square));
-}
-
-PieceColor Board::getSideToMove() const {
-	return m_sideToMove;
-}
-
 void Board::reset(){
 	clear();
 	loadFEN(Utils::default_fen_pos);
@@ -29,7 +21,7 @@ void Board::clear(){
 	}
 }
 
-int Board::squareFromAlgebraic(std::string_view square) {
+constexpr int Board::squareFromAlgebraic(std::string_view square) {
 	int file{ square.at(0) - 'a' };
 	int rank{ square.at(1) - '0' };
 
@@ -71,7 +63,7 @@ Piece Board::charToPiece(char piece) {
 }
 
 [[nodiscard]]
-bool Board::parsePiecePlacement(std::string_view placement) {
+constexpr bool Board::parsePiecePlacement(std::string_view placement) {
 	int square{0};
 	int ranks{ 1 };
 	int files{ 0 };
@@ -163,5 +155,9 @@ void Board::loadFEN(const std::string &fen) {
 }
 
 constexpr bool Board::isEmpty() const{
-	return m_squares.empty();
+	for (const Piece &p : m_squares) {
+		if (p.pieceType != PieceType::None)
+			return false;
+	}
+	return true;
 }

@@ -5,33 +5,35 @@
 #include <optional>
 #include <string_view>
 #include <string>
+#include "Move.hpp"
 
 class Board {
 public:
 	Board();
 	//~Board();
 
-	Piece getPiece(std::string_view square);
-	// Piece getPiece() const;
-	PieceColor getSideToMove() const;
+	// getters
+	Piece getPiece(std::string_view square) { return m_squares.at(squareFromAlgebraic(square)); }
+	PieceColor getSideToMove() const { return m_sideToMove; }
+	CastlingRights getCastlingRights() const { return m_castlingRights; }
+	std::optional<int> getEnPassantSquare() const { return m_enPassantSquare; }
+	constexpr int getHalfMove() const { return m_halfMoveClock; }
+	constexpr int getFullMove() const { return m_fullMoveClock; }
 
-	// TODO: implement now
 	void reset(); // restores the board to the standard starting chess position
 	void clear(); // makes the board completely empty
 	constexpr bool isEmpty() const;
+	void loadFEN(const std::string& fen);
 
 	// helper function that converts a board square corresponding to its 
 	// appropriate int value on the 1d array representing the board
-	int squareFromAlgebraic(std::string_view square);
-	bool parsePiecePlacement(std::string_view placement);
+	constexpr int squareFromAlgebraic(std::string_view square);
+	constexpr bool parsePiecePlacement(std::string_view placement);
 	Piece charToPiece(char piece);
 	
 	// TODO: implement later
-	void makeMove();
-	void undoMove();
-	void getCastlingRights();
-	void getEnPassantSquare();
-	void loadFEN(const std::string &fen);
+	constexpr bool makeMove(Move &move);
+	constexpr bool undoMove();
 	void toFEN();
 
 private:

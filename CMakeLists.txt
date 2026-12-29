@@ -43,6 +43,7 @@ add_executable(chess
     src/gui/Game.cpp
     src/gui/Renderer.cpp
     src/core/Board.cpp
+    src/gui/TextureManager.cpp
 )
 
 target_link_libraries(chess PRIVATE

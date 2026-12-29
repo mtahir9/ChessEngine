@@ -9,6 +9,15 @@ m_darkSquareColor{ DARK_SQUARE }, m_boardPosition{DEFAULT_BOARD_POSITION} {
 
 }
 
+Renderer::~Renderer() {
+	for (const Texture2D &t : m_pieceTextures) {
+		// raylib assigns textures that were loaded properly a non zero int value
+		// this way I'm able to check if a texture was properly loaded
+		if (t.id != 0)
+			UnloadTexture(t);
+	}
+}
+
 void Renderer::drawBoard() const{
 	for (int row = 0; row < ROWS; row++) {
 		for (int col = 0; col < COLS; col++) {
