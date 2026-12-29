@@ -41,7 +41,9 @@ target_include_directories(chess_core PUBLIC
 add_executable(chess
     src/main.cpp
     src/gui/Game.cpp
-    #src/gui/Renderer.cpp
+    src/gui/Renderer.cpp
+    src/core/Board.cpp
+    src/gui/TextureManager.cpp
 )
 
 target_link_libraries(chess PRIVATE
