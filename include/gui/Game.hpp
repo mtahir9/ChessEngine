@@ -17,6 +17,8 @@ public:
 	constexpr int getFps() const { return m_fps; }
 
 	void run();
+	// detect mouse click, convert mouse pos to square, handle piece selection
+	void handleMouseInput();
 
 private:
 	int m_screenWidth;
@@ -25,4 +27,5 @@ private:
 	const char *m_windowTitle;
 	TextureManager m_textureManager;
 	Renderer m_renderer;
+	Board m_board;
 };

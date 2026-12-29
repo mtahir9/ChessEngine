@@ -7,7 +7,7 @@
 
 class Renderer {
 public:
-	Renderer(const TextureManager& textureManager);
+	Renderer(const Board& board, const TextureManager& textureManager);
 	~Renderer();
 
 	void drawBoard() const;
@@ -21,4 +21,5 @@ private:
 	Color m_darkSquareColor;
 	Vector2 m_boardPosition;
 	const TextureManager& m_textureManager;
+	const Board& m_board;
 };

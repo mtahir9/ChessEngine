@@ -4,8 +4,8 @@
 
 using namespace Utils;
 
-Renderer::Renderer(const TextureManager &textureManager) : m_squareSize{ SQUARE_SIZE }, m_lightSquareColor{ LIGHT_SQUARE }, 
-m_darkSquareColor{ DARK_SQUARE }, m_boardPosition{ DEFAULT_BOARD_POSITION }, m_textureManager{textureManager} {
+Renderer::Renderer(const Board& board, const TextureManager &textureManager) : m_squareSize{ SQUARE_SIZE }, m_lightSquareColor{ LIGHT_SQUARE }, 
+m_darkSquareColor{ DARK_SQUARE }, m_boardPosition{ DEFAULT_BOARD_POSITION }, m_textureManager{ textureManager }, m_board{board} {
 
 }
 
