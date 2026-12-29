@@ -28,14 +28,14 @@ constexpr int Board::squareFromAlgebraic(std::string_view square) {
 	return (8 - rank) * 8 + file;
 }
 
-Piece Board::charToPiece(char piece) {
+Piece Board::charToPiece(unsigned char piece) {
 	Piece p{};
-	std::array<char, 6> pieces = {'p', 'n', 'b', 'r', 'q', 'k'};
 
-	for (char c : pieces) {
-		if (islower(piece) == c) {
-			p.pieceColor = isupper(piece) ? PieceColor::White : PieceColor::Black;
-		}
+	if (std::isupper(piece)) {
+		p.pieceColor = PieceColor::White;
+	}
+	else {
+		p.pieceColor = PieceColor::Black;
 	}
 
 	switch (tolower(piece)) {

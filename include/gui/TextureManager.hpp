@@ -14,6 +14,7 @@ public:
 	TextureManager& operator = (const TextureManager&) = delete;
 
 	void loadTexture(std::string_view name, const std::string &filePath);
+	void loadTextures();
 	Texture2D getTexture(const std::string &name) const;
 
 	void unloadTextures();

@@ -1,5 +1,7 @@
 #pragma once
 #include <string>
+#include "gui/TextureManager.hpp"
+#include "gui/Renderer.hpp"
 
 class Game {
 public:
@@ -10,9 +12,9 @@ public:
 	Game& operator = (const Game&) = delete; 
 
 	// getters
-	int getScreenWidth() const { return m_screenWidth; }
-	int getScreenHeight() const { return m_screenHeight; }
-	int getFps() const { return m_fps; }
+	constexpr int getScreenWidth() const { return m_screenWidth; }
+	constexpr int getScreenHeight() const { return m_screenHeight; }
+	constexpr int getFps() const { return m_fps; }
 
 	void run();
 
@@ -21,4 +23,6 @@ private:
 	int m_screenHeight;
 	int m_fps;
 	const char *m_windowTitle;
+	TextureManager m_textureManager;
+	Renderer m_renderer;
 };

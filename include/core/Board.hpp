@@ -13,10 +13,11 @@ public:
 	//~Board();
 
 	// getters
-	Piece getPiece(std::string_view square) { return m_squares.at(squareFromAlgebraic(square)); }
+	const Piece &getPiece(int square) { return m_squares.at(square); }
+	const Piece &getPiece(std::string_view square) { return m_squares.at(squareFromAlgebraic(square)); }
 	PieceColor getSideToMove() const { return m_sideToMove; }
 	CastlingRights getCastlingRights() const { return m_castlingRights; }
-	std::optional<int> getEnPassantSquare() const { return m_enPassantSquare; }
+	constexpr std::optional<int> getEnPassantSquare() const { return m_enPassantSquare; }
 	constexpr int getHalfMove() const { return m_halfMoveClock; }
 	constexpr int getFullMove() const { return m_fullMoveClock; }
 
@@ -29,7 +30,7 @@ public:
 	// appropriate int value on the 1d array representing the board
 	constexpr int squareFromAlgebraic(std::string_view square);
 	constexpr bool parsePiecePlacement(std::string_view placement);
-	Piece charToPiece(char piece);
+	Piece charToPiece(unsigned char piece);
 	
 	// TODO: implement later
 	constexpr bool makeMove(Move &move);

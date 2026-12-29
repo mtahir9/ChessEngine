@@ -14,25 +14,26 @@ namespace Utils {
 
 	constexpr int FPS{ 60 };
 	inline constexpr const char* WINDOW_TITLE{ "Chess" };
+	inline const std::string filePath = "assets/textures/pieces";
 
 	namespace TexturePaths {
-		inline constexpr std::string_view WHITE_PAWN{ "assets/textures/pieces/wP.png" };
-		inline constexpr std::string_view BLACK_PAWN{ "assets/textures/pieces/bP.png" };
+		inline const std::string WHITE_PAWN{ filePath + "/wP.png" };
+		inline const std::string BLACK_PAWN{ filePath + "/bP.png" };
 
-		inline constexpr std::string_view WHITE_KNIGHT{ "assets/textures/pieces/wN.png" };
-		inline constexpr std::string_view BLACK_KNIGHT{ "assets/textures/pieces/bN.png" };
+		inline const std::string WHITE_KNIGHT{ filePath + "/wN.png" };
+		inline const std::string BLACK_KNIGHT{ filePath + "/bN.png" };
 
-		inline constexpr std::string_view WHITE_BISHOP{ "assets/textures/pieces/wB.png" };
-		inline constexpr std::string_view BLACK_BISHOP{ "assets/textures/pieces/bB.png" };
+		inline const std::string WHITE_BISHOP{ filePath + "/wB.png" };
+		inline const std::string BLACK_BISHOP{ filePath + "/bB.png" };
 
-		inline constexpr std::string_view WHITE_ROOK{ "assets/textures/pieces/wR.png" };
-		inline constexpr std::string_view BLACK_ROOK{ "assets/textures/pieces/bR.png" };
+		inline const std::string WHITE_ROOK{ filePath + "/wR.png" };
+		inline const std::string BLACK_ROOK{ filePath + "/bR.png" };
 
-		inline constexpr std::string_view WHITE_QUEEN{ "assets/textures/pieces/wQ.png" };
-		inline constexpr std::string_view BLACK_QUEEN{ "assets/textures/pieces/bQ.png" };
+		inline const std::string WHITE_QUEEN{ filePath +"/wQ.png" };
+		inline const std::string BLACK_QUEEN{ filePath + "/bQ.png" };
 
-		inline constexpr std::string_view WHITE_KING{ "assets/textures/pieces/wK.png" };
-		inline constexpr std::string_view BLACK_KING{ "assets/textures/pieces/bK.png" };
+		inline const std::string WHITE_KING{ filePath + "/wK.png" };
+		inline const std::string BLACK_KING{ filePath + "/bK.png" };
 	}
 }
 

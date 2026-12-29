@@ -4,21 +4,23 @@
 #include "core/Board.hpp"
 
 Game::Game(int screenWidth, int screenHeight, int targetFPS, const char *windowTitle)
-	: m_screenWidth{ screenWidth }, m_screenHeight{ screenHeight }, m_fps{ targetFPS }, m_windowTitle{ windowTitle } {
+	: m_screenWidth{ screenWidth }, m_screenHeight{ screenHeight }, m_fps{ targetFPS }, m_windowTitle{ windowTitle }, m_textureManager{}, m_renderer{m_textureManager} {
 	InitWindow(screenWidth, screenHeight, windowTitle);
+	m_textureManager.loadTextures();
 	SetTargetFPS(targetFPS);
 }
 
 Game::~Game() {
+	m_textureManager.unloadTextures();
 	CloseWindow();
 }
 
 void Game::run() {
-	Renderer renderer = Renderer();
-	Board board = Board();
+	Board board{};
 	while (!WindowShouldClose()) {
 		BeginDrawing();
-		renderer.drawBoard();
+		m_renderer.drawBoard();
+		m_renderer.drawPieces(board);
 
 		EndDrawing();
 	}
